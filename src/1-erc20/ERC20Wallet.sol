@@ -10,13 +10,14 @@ using SafeERC20 for IERC20;
 contract ERC20Wallet is IERC20Wallet {
     address public owner;
 
+    // Constructor used to set owner when the contract is deployed
     constructor() {
         owner = msg.sender;
     }
 
     receive() external payable {}
 
-
+    // Transfer ETH to a recipient
     function transferEth(address payable recipient, uint256 amount) external {
         
         // Check authorization
